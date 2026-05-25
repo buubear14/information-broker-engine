@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "company_name": {
+      "type": "string",
+      "description": "Full legal company name"
+    },
+    "website": {
+      "type": "string",
+      "format": "uri",
+      "description": "Company website URL"
+    },
+    "industry": {
+      "type": "string",
+      "enum": ["SaaS", "FinTech", "E-Commerce", "Analytics", "Cloud", "AI/ML", "Security", "Healthcare", "Marketing", "Other"],
+      "description": "Industry category"
+    },
+    "company_size": {
+      "type": "string",
+      "enum": ["startup", "small", "medium", "enterprise"],
+      "description": "Estimated company size"
+    },
+    "technologies": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Technologies mentioned/used"
+    },
+    "description": {
+      "type": "string",
+      "description": "Company description"
+    },
+    "contact_email": {
+      "type": ["string", "null"],
+      "format": "email",
+      "description": "Primary contact email"
+    },
+    "lead_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Lead qualification score"
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["hot", "warm", "cold"],
+      "description": "Lead tier (hot=contact immediately, warm=nurture, cold=pass)"
+    },
+    "next_action": {
+      "type": "string",
+      "enum": ["contact immediately", "schedule demo", "add to nurture", "pass"],
+      "description": "Recommended next action"
+    },
+    "confidence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Data extraction confidence"
+    },
+    "data_quality": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Quality of extracted data"
+    }
+  },
+  "required": ["company_name", "website", "industry", "lead_score", "tier"]
+}
